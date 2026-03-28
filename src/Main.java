@@ -1,44 +1,45 @@
+import java.io.FileNotFoundException;
 import java.util.LinkedList;
 
 public class Main {
     public static void main(String[] args) {
-
         Agenda agenda = new Agenda();
 
-        Contacto c1 = new Contacto("Juan Carlos", "Perez Lopez", "Juanca", "0991111111", 5);
-        Contacto c2 = new Contacto("Maria Jose", "Gomez Vera", "Majo", "0992222222", 3);
-        Contacto c3 = new Contacto("Luis Alberto", "Perez Sanchez", "Lucho", "0993333333", 8);
+        try {
+            agenda.cargarContactosDesdeArchivo("contactos.txt");
+        } catch (FileNotFoundException e) {
+            System.out.println("No se encontro el archivo contactos.txt");
+            System.out.println("Crea el archivo en la raiz del proyecto y vuelve a ejecutar.");
+            return;
+        }
 
-        agenda.insertarContacto(c1);
-        agenda.insertarContacto(c2);
-        agenda.insertarContacto(c3);
-
-        System.out.println("CONTACTOS EN AGENDA:");
+        System.out.println("CONTACTOS CARGADOS DESDE ARCHIVO");
         agenda.mostrarContactos();
 
-        System.out.println("\nBUSCAR EXACTO: 'juan carlos'");
+        System.out.println("BUSQUEDA EXACTA: 'juanca' ");
+        imprimirLista(agenda.buscarExacto("juanca"));
+
+        System.out.println("BUSQUEDA EXACTA: 'juan carlos' ");
         imprimirLista(agenda.buscarExacto("juan carlos"));
 
-        System.out.println("\nBUSCAR EXACTO: 'perez lopez'");
-        imprimirLista(agenda.buscarExacto("perez lopez"));
+        System.out.println("BUSQUEDA EXACTA: 'juan' ");
+        imprimirLista(agenda.buscarExacto("juan"));
 
-        System.out.println("\nBUSCAR EXACTO: 'juanca'");
-        imprimirLista(agenda.buscarExacto("juanca"));
+        System.out.println("BUSQUEDA EXACTA: 'lucho' ");
+        imprimirLista(agenda.buscarExacto("lucho"));
 
-        System.out.println("\nBUSCAR PREFIJO: 'pe'");
+        System.out.println("BUSQUEDA POR PREFIJO: 'pe' ");
+        System.out.println("Deben salir ordenados por frecuencia de busqueda:");
         imprimirLista(agenda.buscarPorPrefijo("pe"));
 
-        System.out.println("\nBUSCAR PREFIJO: 'maj'");
-        imprimirLista(agenda.buscarPorPrefijo("maj"));
+        System.out.println("BUSQUEDA POR PREFIJO: 'ma' ");
+        imprimirLista(agenda.buscarPorPrefijo("ma"));
 
-        System.out.println("\nELIMINAR CONTACTO: " + c1);
-        agenda.eliminarContacto(c1);
+        System.out.println("BUSQUEDA POR PREFIJO: 'ju' ");
+        imprimirLista(agenda.buscarPorPrefijo("ju"));
 
-        System.out.println("\nBUSCAR EXACTO 'juanca' DESPUES DE ELIMINAR:");
-        imprimirLista(agenda.buscarExacto("juanca"));
-
-        System.out.println("\nBUSCAR PREFIJO 'juan' DESPUES DE ELIMINAR:");
-        imprimirLista(agenda.buscarPorPrefijo("juan"));
+        System.out.println("CONTACTOS CON FRECUENCIA ACTUALIZADA ");
+        agenda.mostrarContactos();
     }
 
     public static void imprimirLista(LinkedList<Contacto> lista) {

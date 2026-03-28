@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 public class Contacto {
 
     private String nombre;
@@ -35,7 +37,11 @@ public class Contacto {
     }
 
     public void setFrecuencia(int f) {
-        frecuencia = f;
+        this.frecuencia = f;
+    }
+
+    public void incrementarFrecuencia() {
+        this.frecuencia++;
     }
 
     public void setTelefono(String telefono) {
@@ -51,5 +57,21 @@ public class Contacto {
                 ", telefono='" + telefono + '\'' +
                 ", frecuencia=" + frecuencia +
                 '}';
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Contacto)) return false;
+        Contacto contacto = (Contacto) o;
+        return Objects.equals(nombre, contacto.nombre) &&
+                Objects.equals(apellido, contacto.apellido) &&
+                Objects.equals(apodo, contacto.apodo) &&
+                Objects.equals(telefono, contacto.telefono);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(nombre, apellido, apodo, telefono);
     }
 }

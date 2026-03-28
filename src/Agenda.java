@@ -1,5 +1,8 @@
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.Scanner;
 
 public class Agenda {
 
@@ -12,6 +15,8 @@ public class Agenda {
     }
 
     public void insertarContacto(Contacto c) {
+        if (c == null) return;
+
         contactos.add(c);
         indexarContacto(c);
     }
@@ -25,17 +30,94 @@ public class Agenda {
     }
 
     public LinkedList<Contacto> buscarExacto(String palabra) {
-        return indice.buscar(palabra);
+        LinkedList<Contacto> resultado = indice.buscar(palabra);
+        registrarBusqueda(resultado);
+        return ordenarPorFrecuencia(resultado);
     }
 
     public LinkedList<Contacto> buscarPorPrefijo(String prefijo) {
-        return indice.buscarPrefijo(prefijo);
+        LinkedList<Contacto> resultado = indice.buscarPrefijo(prefijo);
+        registrarBusqueda(resultado);
+        return ordenarPorFrecuencia(resultado);
     }
 
     public void mostrarContactos() {
         for (Contacto c : contactos) {
             System.out.println(c);
         }
+    }
+
+    public void cargarContactosDesdeArchivo(String ruta) throws FileNotFoundException {
+        File archivo = new File(ruta);
+        Scanner sc = new Scanner(archivo);
+
+        while (sc.hasNextLine()) {
+            String linea = sc.nextLine().trim();
+
+            if (linea.isEmpty()) continue;
+            if (linea.startsWith("#")) continue;
+
+            if (linea.toLowerCase().startsWith("nombre;") || linea.toLowerCase().startsWith("nombre,")) {
+                continue;
+            }
+
+            String[] partes;
+            if (linea.contains(";")) {
+                partes = linea.split(";");
+            } else {
+                partes = linea.split(",");
+            }
+
+            if (partes.length < 4) {
+                continue;
+            }
+
+            String nombre = partes[0].trim();
+            String apellido = partes[1].trim();
+            String apodo = partes[2].trim();
+            String telefono = partes[3].trim();
+
+            int frecuencia = 0;
+            if (partes.length >= 5) {
+                try {
+                    frecuencia = Integer.parseInt(partes[4].trim());
+                } catch (NumberFormatException e) {
+                    frecuencia = 0;
+                }
+            }
+
+            Contacto c = new Contacto(nombre, apellido, apodo, telefono, frecuencia);
+            insertarContacto(c);
+        }
+
+        sc.close();
+    }
+
+    private void registrarBusqueda(LinkedList<Contacto> lista) {
+        if (lista == null) return;
+
+        for (Contacto c : lista) {
+            c.incrementarFrecuencia();
+        }
+    }
+
+    private LinkedList<Contacto> ordenarPorFrecuencia(LinkedList<Contacto> lista) {
+        LinkedList<Contacto> ordenados = new LinkedList<>();
+
+        if (lista == null || lista.isEmpty()) {
+            return ordenados;
+        }
+
+        ArrayList<Contacto> copia = new ArrayList<>(lista);
+
+        Heap<Contacto> heap = new Heap<>(Math.max(1, copia.size()), true, new ComparadorFrecuencia());
+        heap.construirHeap(copia);
+
+        while (!heap.estaVacio()) {
+            ordenados.add(heap.desencolar());
+        }
+
+        return ordenados;
     }
 
     private void indexarContacto(Contacto c) {

@@ -1,0 +1,6 @@
+nombre;apellido;apodo;telefono;frecuencia
+Juan Carlos;Perez Lopez;Juanca;0991111111;0
+Maria Jose;Gomez Vera;Majo;0992222222;0
+Luis Alberto;Perez Sanchez;Lucho;0993333333;0
+Pedro Pablo;Peralta Ruiz;Pepo;0994444444;0
+Ana Lucia;Martinez Solis;Anita;0995555555;0
