@@ -1,6 +1,7 @@
-nombre;apellido;apodo;telefono;frecuencia
-Juan Carlos;Perez Lopez;Juanca;0991111111;0
-Maria Jose;Gomez Vera;Majo;0992222222;0
-Luis Alberto;Perez Sanchez;Lucho;0993333333;0
-Pedro Pablo;Peralta Ruiz;Pepo;0994444444;0
-Ana Lucia;Martinez Solis;Anita;0995555555;0
+nombre;apellido;apodo;telefonoMovil;telefonoConvencional;correoElectronico;frecuencia
+Juan Carlos;Perez Lopez;Juanca;0991111111;042123456;juanca@gmail.com;0
+Maria Jose;Gomez Vera;Majo;0992222222;042654321;majo@gmail.com;0
+Luis Alberto;Perez Sanchez;Lucho;0993333333;042777888;lucho@gmail.com;0
+Pedro Pablo;Peralta Ruiz;Pepo;0994444444;042999111;pepo@gmail.com;0
+Ana Lucia;Martinez Solis;Anita;0995555555;042222333;anita@gmail.com;0
+Juan Carlos;Mendoza Paz;Juanca2;0996666666;042444555;juanca2@gmail.com;0

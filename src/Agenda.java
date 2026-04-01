@@ -41,9 +41,18 @@ public class Agenda {
         return ordenarPorFrecuencia(resultado);
     }
 
+    public ArrayList<Contacto> getContactos() {
+        return contactos;
+    }
+
     public void mostrarContactos() {
+        if (contactos.isEmpty()) {
+            System.out.println("No hay contactos registrados.");
+            return;
+        }
+
         for (Contacto c : contactos) {
-            System.out.println(c);
+            System.out.println(c.toDisplayString());
         }
     }
 
@@ -57,7 +66,8 @@ public class Agenda {
             if (linea.isEmpty()) continue;
             if (linea.startsWith("#")) continue;
 
-            if (linea.toLowerCase().startsWith("nombre;") || linea.toLowerCase().startsWith("nombre,")) {
+            String lineaMin = linea.toLowerCase();
+            if (lineaMin.startsWith("nombre;") || lineaMin.startsWith("nombre,")) {
                 continue;
             }
 
@@ -68,25 +78,36 @@ public class Agenda {
                 partes = linea.split(",");
             }
 
-            if (partes.length < 4) {
+            if (partes.length < 6) {
                 continue;
             }
 
             String nombre = partes[0].trim();
             String apellido = partes[1].trim();
             String apodo = partes[2].trim();
-            String telefono = partes[3].trim();
+            String telefonoMovil = partes[3].trim();
+            String telefonoConvencional = partes[4].trim();
+            String correoElectronico = partes[5].trim();
 
             int frecuencia = 0;
-            if (partes.length >= 5) {
+            if (partes.length >= 7) {
                 try {
-                    frecuencia = Integer.parseInt(partes[4].trim());
+                    frecuencia = Integer.parseInt(partes[6].trim());
                 } catch (NumberFormatException e) {
                     frecuencia = 0;
                 }
             }
 
-            Contacto c = new Contacto(nombre, apellido, apodo, telefono, frecuencia);
+            Contacto c = new Contacto(
+                    nombre,
+                    apellido,
+                    apodo,
+                    telefonoMovil,
+                    telefonoConvencional,
+                    correoElectronico,
+                    frecuencia
+            );
+
             insertarContacto(c);
         }
 
